@@ -1,3 +1,26 @@
+> [!NOTE]
+> **SyncCast Engine: an unofficial fork of scrcpy.** It is the engine of
+> [SyncCast Studio](https://github.com/HunterisLive-1/SyncCast-Studio), a free
+> Android mirroring app for BGMI streamers. For scrcpy itself, use the official
+> repository: <https://github.com/Genymobile/scrcpy>.
+>
+> The `synccast` branch is scrcpy v5.0.1 plus:
+> - client microphone forwarding from pull request
+>   [#7004](https://github.com/Genymobile/scrcpy/pull/7004) by Tom Beckett: the
+>   PC microphone replaces the device microphone, for example in a game voice
+>   chat;
+> - Windows build support for it: DirectShow capture and the libopus encoder in
+>   the FFmpeg build (`app/deps/opus.sh`, `app/deps/ffmpeg.sh`);
+> - client microphone latency fixes (DirectShow buffer, resampler, timestamps).
+>
+> Tested with BGMI voice chat on a realme GT 6T (ColorOS 16) and a POCO X7 Pro
+> (HyperOS), both on Android 16. The Windows client is cross-compiled with
+> `release/build_windows.sh 64` (see [doc/build.md](doc/build.md)), the server
+> with `./gradlew -p server assembleRelease`.
+>
+> All credit for scrcpy goes to Genymobile and Romain Vimont. The original
+> README follows.
+
 > [!WARNING]
 > **This GitHub repo (<https://github.com/Genymobile/scrcpy>) is the only official
 source for the project. Do not download releases from random websites, even if
